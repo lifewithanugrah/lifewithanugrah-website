@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Anugrah — Entrepreneur and builder. Building three ventures in public.',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/about',            label: 'About' },
+  { href: '/outlyr',           label: 'Outlyr' },
+  { href: '/dbriefd',          label: 'Dbriefd' },
+  { href: '/the-circle',       label: 'The Circle' },
+  { href: '/lifewithanugrah',  label: 'Content' },
+  { href: '/blog',             label: 'Blog' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href + '/');
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={`${title} · lifewithanugrah`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F7F4EF" />
+    <title>{title} · lifewithanugrah</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <ClientRouter />
+  </head>
+
+  <body>
+
+    <!-- ── Navigation ── -->
+    <nav id="main-nav">
+      <div class="container nav-bar">
+        <a href="/" class="nav-logo">Anugrah</a>
+
+        <!-- Desktop links -->
+        <div class="nav-links-desktop">
+          {navLinks.map(link => (
+            <a
+              href={link.href}
+              class={`nav-link${isActive(link.href) ? ' active' : ''}`}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <!-- Burger button -->
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ── Fullscreen mobile menu ── -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav class="mobile-menu-links">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class={isActive(link.href) ? 'active' : ''}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <span class="mobile-menu-footer">Building in public · 2026</span>
+    </div>
+
+    <!-- ── Page content ── -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer>
+      <div class="container footer-inner">
+        <span class="footer-copy">© 2026 Anugrah</span>
+        <span class="footer-copy">lifewithanugrah.com</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      function initNav() {
+        var burger = document.getElementById('burger');
+        var menu   = document.getElementById('mobile-menu');
+        var nav    = document.getElementById('main-nav');
+
+        if (!burger || !menu || !nav) return;
+
+        // Scroll: add frosted class
+        function onScroll() {
+          nav.classList.toggle('scrolled', window.scrollY > 40);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Toggle menu
+        function openMenu() {
+          var isOpen = burger.classList.toggle('open');
+          burger.setAttribute('aria-expanded', String(isOpen));
+          menu.classList.toggle('open', isOpen);
+          menu.setAttribute('aria-hidden', String(!isOpen));
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+
+        burger.addEventListener('click', openMenu);
+
+        // Close on link tap
+        menu.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            burger.classList.remove('open');
+            burger.setAttribute('aria-expanded', 'false');
+            menu.classList.remove('open');
+            menu.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+          });
+        });
+      }
+
+      initNav();
+      document.addEventListener('astro:after-swap', initNav);
+    </script>
+
+  </body>
+</html>

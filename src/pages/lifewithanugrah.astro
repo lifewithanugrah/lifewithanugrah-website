@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const formats = [
+  {
+    index: '01',
+    name: 'The Forge',
+    type: 'VIDEO REELS',
+    desc: 'Short documentary reels following the build of Outlyr, Knudge, and The Circle. Deliberate pacing. No CTA. Real footage. Each ends with a single cold trait word — nothing else.',
+    platform: 'INSTAGRAM · PRIMARY',
+  },
+  {
+    index: '02',
+    name: 'Raw Thoughts',
+    type: 'WRITTEN',
+    desc: 'Unfiltered notes on building, thinking, and becoming. Not advice. Not frameworks. Honest observations from inside the work, published while it\'s still happening.',
+    platform: 'X (TWITTER) · SECONDARY',
+  },
+  {
+    index: '03',
+    name: 'Monthly Honest Reviews',
+    type: 'WRITTEN · VIDEO',
+    desc: 'What happened each month, what didn\'t, and why — with no spin and no selective truth. The record exists whether the outcome is good or not.',
+    platform: 'INSTAGRAM · X',
+  },
+];
+---
+
+<Layout
+  title="Content"
+  description="lifewithanugrah — Documenting the gap between knowing and doing, in public and in real time."
+>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="label animate" style="display: block; margin-bottom: 1.5rem;">Personal Brand</span>
+      <h1 class="page-tagline animate delay-1">
+        Documenting the gap<br />between knowing<br />and doing.
+      </h1>
+    </div>
+  </div>
+
+  <div class="content container animate delay-2">
+
+    <h2>What this is</h2>
+
+    <p>
+      Most builders teach from the top of the mountain. lifewithanugrah documents the
+      climb — in real time, with no guarantee of how it ends. The thesis is simple:
+      knowing what to do and actually doing it are two completely different problems.
+    </p>
+
+    <p>
+      This is a content brand built around that gap. Not a tutorial channel. Not a
+      highlight reel. A record of becoming, published while it's still happening.
+    </p>
+
+    <h2>The narrative arcs</h2>
+
+    <p>
+      <strong>Builder Arc</strong> — The Outlyr story. From idea to drop, documented raw.<br />
+      <strong>Becoming Arc</strong> — Breaking the pattern of building and abandoning. The meta-story.<br />
+      <strong>Context Arc</strong> — The world, the market, and why any of this matters.
+    </p>
+
+  </div>
+
+  <!-- Formats list -->
+  <div class="container" style="padding-bottom: clamp(2.5rem, 6vw, 5rem);">
+    <div class="section-label">
+      <span class="label">Formats</span>
+    </div>
+    <div class="project-list animate delay-3">
+      {formats.map(f => (
+        <div class="project-item">
+          <span class="project-index">{f.index}</span>
+          <div>
+            <div class="project-name">{f.name}</div>
+            <div class="project-desc" style="margin-bottom: 0.5rem;">{f.desc}</div>
+            <span class="label" style="display: inline-block; margin-top: 0.25rem;">{f.platform}</span>
+          </div>
+          <div class="project-meta">
+            <span class="status-tag">{f.type}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Social links -->
+  <div class="content container" style="padding-top: 0;">
+    <h2>Where to follow</h2>
+    <div class="social-links">
+      <a href="https://www.instagram.com/lifewithanugrah/" class="social-link">Instagram</a>
+      <a href="https://x.com/lifewithanugrah" class="social-link">X (twitter)</a>
+      <a href="https://www.linkedin.com/in/anugrah-chimanekar/" class="social-link">LinkedIn</a>
+    </div>
+  </div>
+
+</Layout>

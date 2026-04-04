@@ -1,5 +1,3 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
-
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const SITE_TITLE = 'Life with Anugrah';
+export const SITE_DESCRIPTION = 'Documenting the builder journey — the gap between knowing and doing.';
+export const SITE_AUTHOR = 'Anugrah';
