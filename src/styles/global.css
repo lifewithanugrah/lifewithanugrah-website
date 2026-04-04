@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@view-transition {
+  navigation: auto;
+}
 
 /* ─── Design Tokens ─────────────────────────────────────── */
 :root {
