@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const socials = [
+  {
+    label: 'Instagram',
+    handle: '@lifewithanugrah',
+    href: 'https://www.instagram.com/lifewithanugrah',
+    note: '',
+  },
+  {
+    label: 'X (Twitter)',
+    handle: '@lifewithanugrah',
+    href: 'https://x.com/lifewithanugrah/',
+    note: '',
+  },
+  {
+    label: 'LinkedIn',
+    handle: 'Anugrah Chimanekar',
+    href: 'ttps://www.linkedin.com/in/anugrah-chimanekar/',
+    note: '',
+  },
+  {
+    label: 'YouTube',
+    handle: 'lifewithanugrah',
+    href: 'https://www.youtube.com/@lifewithanugrah/',
+    note: '',
+  },
+  {
+    label: 'Reddit',
+    handle: 'Anugrah',
+    href: 'https://www.reddit.com/user/killmonger786/',
+    note: '',
+  },
+];
+
+const products = [
+  {
+    label: 'Outlyr',
+    desc: 'Philosophy-led Indian streetwear. Drop 1 in progress.',
+    href: 'https://outlyr.in',
+    status: '',
+  },
+  {
+    label: 'The Circle',
+    desc: 'Application-based community for serious builders.',
+    href: 'https://outlyr.in/the-circle',
+    status: '',
+  },
+  {
+    label: 'Dbriefd',
+    desc: 'Your news, translated into personal impact.',
+    href: null,
+    status: 'COMING SOON',
+  },
+];
+---
+
+<Layout
+  title="Links"
+  description="All links in one place — find Anugrah across platforms and products."
+>
+
+  <div style="max-width: 480px; margin-inline: auto; padding-inline: var(--page-px); padding-block: 3rem 4rem;">
+
+    <!-- Header -->
+    <div class="animate" style="margin-bottom: 2.5rem;">
+      <span class="label" style="display: block; margin-bottom: 1rem;">lifewithanugrah</span>
+      <p style="font-size: 0.9375rem; color: var(--ink-mid); line-height: 1.6; max-width: 36ch;">
+        Building in public. Three ventures, one camera, no filters.
+      </p>
+    </div>
+
+    <!-- Socials -->
+    <div class="animate delay-1" style="margin-bottom: 2.5rem;">
+      <span class="label" style="display: block; margin-bottom: 1rem;">Socials</span>
+      <div class="links-list">
+        {socials.map(s => (
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="links-item"
+          >
+            <div>
+              <div class="links-label">{s.label}</div>
+              <div class="links-handle">{s.handle}</div>
+            </div>
+            <span class="links-arrow">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="animate delay-2">
+      <span class="label" style="display: block; margin-bottom: 1rem;">Products</span>
+      <div class="links-list">
+        {products.map(p => (
+          p.href ? (
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="links-item"
+            >
+              <div>
+                <div class="links-label">{p.label}</div>
+                <div class="links-handle">{p.desc}</div>
+              </div>
+              <span class="links-arrow">↗</span>
+            </a>
+          ) : (
+            <div class="links-item links-item--disabled">
+              <div>
+                <div class="links-label">{p.label}</div>
+                <div class="links-handle">{p.desc}</div>
+              </div>
+              <span class="status-tag">{p.status}</span>
+            </div>
+          )
+        ))}
+      </div>
+    </div>
+
+    <!-- Site link -->
+    <div class="animate delay-3" style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+      <a href="/" class="links-item" style="border: none; padding-inline: 0;">
+        <div>
+          <div class="links-label">lifewithanugrah.com</div>
+          <div class="links-handle">The full story</div>
+        </div>
+        <span class="links-arrow">→</span>
+      </a>
+    </div>
+
+  </div>
+
+</Layout>
+
+<style>
+  .links-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+
+  .links-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background-color 0.15s ease;
+    border-radius: 0;
+  }
+
+  a.links-item:hover {
+    background-color: rgba(0,0,0,0.02);
+    padding-inline: 0.5rem;
+    margin-inline: -0.5rem;
+    border-radius: 4px;
+  }
+
+  a.links-item:hover .links-arrow {
+    transform: translate(2px, -2px);
+    color: var(--ink);
+  }
+
+  .links-item--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .links-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.2rem;
+  }
+
+  .links-handle {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .links-arrow {
+    font-size: 1rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+</style>
